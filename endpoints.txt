@@ -1,0 +1,47 @@
+DOCUMENTACIÓN DE ENDPOINTS - API DE AUTENTICACIÓN (AA5)
+
+Este documento define los puntos de acceso (endpoints) disponibles en el servicio web de registro e inicio de sesión.
+
+---
+Endpoint 1: Registro de Usuario
+---
+
+* Descripción: Permite la creación de un nuevo usuario en el sistema. El nombre de usuario debe ser único.
+* Método HTTP: POST
+* Ruta (URL): /registro
+* Cuerpo (Body) Requerido [JSON]:
+    {
+        "usuario": "nombre_de_usuario_deseado",
+        "contrasena": "contrasena_deseada"
+    }
+
+* Respuesta Exitosa (Status 201 Created):
+    {
+        "mensaje": "Usuario registrado satisfactoriamente."
+    }
+* Respuesta Fallida (Status 409 Conflict):
+    {
+        "mensaje": "Error: El usuario ya existe."
+    }
+
+---
+Endpoint 2: Inicio de Sesión (Login)
+---
+
+* Descripción: Valida las credenciales de un usuario existente para permitir su autenticación.
+* Método HTTP: POST
+* Ruta (URL): /login
+* Cuerpo (Body) Requerido [JSON]:
+    {
+        "usuario": "nombre_de_usuario_registrado",
+        "contrasena": "contrasena_registrada"
+    }
+
+* Respuesta Exitosa (Status 200 OK):
+    {
+        "mensaje": "Autenticación satisfactoria"
+    }
+* Respuesta Fallida (Status 401 Unauthorized):
+    {
+        "mensaje": "Error en la autenticación"
+    }
